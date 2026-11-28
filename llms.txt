@@ -1,0 +1,24 @@
+# CutShort
+
+> CutShort is an open-source (GPL-3.0) pocket shortcut deck for developers: a mobile-first web app that turns your phone into a Stream Deck-style keypad for keyboard shortcuts, plus a desktop agent (cutshort-agent) that receives each tapped combo over WebSocket and injects it as a real keystroke on macOS or Windows with nut.js. The phone pairs by scanning a QR code the agent prints; the link runs over local Wi-Fi, a Cloudflare Quick Tunnel, or Web Bluetooth, and every agent run mints a fresh pairing token.
+
+- Phone app: React, TypeScript, Tailwind CSS v4, Vite, Vitest; 10 switchable themes with light and dark modes; custom shortcuts and a "describe it" natural-language shortcut parser
+- Desktop agent: Node.js, ws, nut.js, qrcode, Cloudflare Quick Tunnel (ngrok fallback)
+- Run: `npm install && npm run dev` (phone app on port 5188); `npm run build`, then `cd agent && npm install && npm start` (agent prints LAN and tunnel QR codes)
+- No hosted demo yet
+
+## Docs
+
+- [README](https://github.com/SimonSaysGiveMeSmile/cutshort/blob/main/README.md): how pairing works, transports, themes, shortcut editor, setup and layout
+- [Agent README](https://github.com/SimonSaysGiveMeSmile/cutshort/blob/main/agent/README.md): desktop agent setup and accessibility permissions
+- [Shortcut model](https://github.com/SimonSaysGiveMeSmile/cutshort/blob/main/src/shortcuts.ts): default shortcuts and per-OS combo resolution
+- [Connection layer](https://github.com/SimonSaysGiveMeSmile/cutshort/blob/main/src/lib/connection.ts): pluggable LAN / tunnel / Bluetooth transport
+- [Agent entry point](https://github.com/SimonSaysGiveMeSmile/cutshort/blob/main/agent/src/index.js): token-gated WebSocket server, static host, tunnel and QR
+
+## Optional
+
+- [Natural-language shortcut parser](https://github.com/SimonSaysGiveMeSmile/cutshort/blob/main/src/lib/nlShortcut.ts)
+- [Latency sampling](https://github.com/SimonSaysGiveMeSmile/cutshort/blob/main/src/lib/latency.ts)
+- [Keystroke injection](https://github.com/SimonSaysGiveMeSmile/cutshort/blob/main/agent/src/keys.js)
+- [Themes](https://github.com/SimonSaysGiveMeSmile/cutshort/blob/main/src/themes.ts)
+- [License](https://github.com/SimonSaysGiveMeSmile/cutshort/blob/main/LICENSE)

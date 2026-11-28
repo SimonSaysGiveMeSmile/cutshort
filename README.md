@@ -1,5 +1,14 @@
 # CutShort
 
+CutShort is an open-source phone remote for keyboard shortcuts: a mobile web app plus a small desktop agent that lets developers tap shortcut keys on their phone and fire them as real keystrokes on a Mac or Windows PC.
+
+<p>
+  <img src="docs/screenshot.png" alt="CutShort connect screen on desktop: the CUTSHORT wordmark, a Run agent card showing npx cutshort-agent, and a Manual link card with Connect and Bluetooth buttons" width="68%">
+  <img src="docs/screenshot-mobile.png" alt="CutShort connect screen on a phone, where you start the desktop agent or enter its address to pair" width="26%">
+</p>
+
+No hosted demo yet: run it locally (see Getting started below) or start the agent with `npx cutshort-agent`.
+
 **A pocket shortcut deck for your dev machine.** Open the web app on your phone,
 scan the QR your desktop agent shows, and every key you tap — Copy, Paste, Select
 All, Hard Reload, Clear Cache, Command Palette — fires on your Mac or Windows
@@ -131,13 +140,16 @@ icon to flip light/dark — every skin ships both modes. Both persist to
   combo per OS), still calling `addCustom()` — an enhancement to the parser, not
   a parallel code path.
 
-## Develop
+## Getting started (develop)
+
+Requires Node.js 18 or newer.
 
 ```bash
 # phone app
 npm install
 npm run dev        # http://localhost:5188 (open on your phone via LAN IP)
 npm run build      # type-check + production build to dist/
+npm test           # unit tests (Vitest)
 
 # desktop agent (after the build above, so it can serve ../dist)
 cd agent && npm install && npm start    # prints LAN + tunnel QR codes
@@ -193,3 +205,7 @@ agent/
   src/tunnel.js           Cloudflare Quick Tunnel (ngrok fallback)
   src/net.js              LAN IPv4 discovery (physical NICs before virtual)
 ```
+
+## License
+
+GPL-3.0. See [`LICENSE`](LICENSE).
